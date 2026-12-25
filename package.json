@@ -1,0 +1,1 @@
+{ "name": "giveaway-picker", "version": "1.0.0", "private": true, "description": "Fair, repeatable giveaway winner picker", "scripts": { "test": "node --test" }, "author": "Faijas Thacharakkal", "license": "MIT" }
