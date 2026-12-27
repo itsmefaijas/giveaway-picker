@@ -11,6 +11,10 @@ Pick giveaway winners fairly, and let your followers check the draw. Paste comme
 - Exclude your own or staff accounts
 - Minimum number of @tags per entry (for "tag two friends" rules)
 - Winners plus alternates in one draw
+- **Must include a word** rule (for example "done")
+- **Extra chances**: one extra chance per tagged friend, up to 5, and winners are still different people
+- **List fingerprint**: a short code for the cleaned list, so followers can check they used the same list
+- **Winner picture** (1080 × 1080 PNG) to post, and a **history** of past draws on this device
 - Repeatable draw: a random code from `crypto.getRandomValues`, a seeded generator (xmur3 + sfc32), unbiased Fisher–Yates shuffle
 - Import a CSV, copy the result to share
 - Works offline; nothing is uploaded

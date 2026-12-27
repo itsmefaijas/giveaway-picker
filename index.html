@@ -22,6 +22,8 @@
     <label class="field">Exclude (comma separated)<input id="exclude" placeholder="@yourshop, @staff"></label>
     <label class="field">Min @tags per entry<input id="minTags" type="number" min="0" value="0"></label>
     <label class="field"><span><input id="unique" type="checkbox" checked> One entry per person</span></label>
+    <label class="field">Entry must include (optional)<input id="must" placeholder="done"></label>
+    <label class="field"><span><input id="bonus" type="checkbox"> One extra chance per tagged friend (up to 5)</span></label>
   </div>
   <p class="note" id="summary"></p>
 </section>
@@ -38,8 +40,15 @@
     <h2>Winners</h2><ol class="win" id="win"></ol>
     <h3>Alternates</h3><ol id="alt"></ol>
     <p class="note">Draw code <code id="code"></code> with the same cleaned list always gives the same result. Share the code and the list so followers can check.</p>
-    <button id="copy" type="button">Copy result</button>
+    <p class="note">List fingerprint <code id="fp"></code>: if a follower pastes the same list, they see the same fingerprint.</p>
+    <div class="row"><button id="copy" type="button">Copy result</button><button id="card" type="button">Download winner picture</button></div>
   </div>
+</section>
+<section class="card">
+  <h2>Past draws on this device</h2>
+  <ol id="hist" class="hist"></ol>
+  <p class="note" id="histEmpty">No draws yet.</p>
+  <button id="clearHist" type="button">Clear history</button>
 </section>
 </main>
 <footer class="note">Built by Faijas Thacharakkal · <a href="https://github.com/itsmefaijas/giveaway-picker">Source on GitHub</a> · MIT · <a href="https://github.com/itsmefaijas">More projects</a></footer>

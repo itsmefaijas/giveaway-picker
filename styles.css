@@ -97,3 +97,6 @@ textarea{width:100%;min-height:10rem}
 .stage{font-size:2rem;font-weight:800;text-align:center;min-height:3rem;margin:.6rem 0;color:#1E9FE6}
 ol.win li{font-size:1.2rem;font-weight:600}
 code{word-break:break-all}
+
+/* v3 features */
+.hist li{margin:.35rem 0}.hist small{display:block;color:var(--muted)}

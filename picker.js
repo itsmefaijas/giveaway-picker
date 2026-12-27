@@ -12,17 +12,21 @@
   /** opts: {unique: true, exclude: [names], minMentions: n (count of @tags per line)} */
   function clean(entries, opts) {
     opts = opts || {};
-    var seen = {}, out = [], ex = {}, removed = { duplicate: 0, excluded: 0, mentions: 0 };
+    var seen = {}, out = [], ex = {}, removed = { duplicate: 0, excluded: 0, mentions: 0, keyword: 0 }, chances = {};
+    var must = String(opts.mustInclude || '').trim().toLowerCase();
     (opts.exclude || []).forEach(function (e) { ex[key(e)] = 1; });
     entries.forEach(function (raw) {
       var name = raw.split(/\s+/)[0], k = key(name);
       if (!k) return;
       if (ex[k]) { removed.excluded++; return; }
-      if (opts.minMentions) { var tags = (raw.slice(name.length).match(/@[\w.]+/g) || []).length; if (tags < opts.minMentions) { removed.mentions++; return; } }
+      var tags = (raw.slice(name.length).match(/@[\w.]+/g) || []).length;
+      if (opts.minMentions && tags < opts.minMentions) { removed.mentions++; return; }
+      if (must && raw.slice(name.length).toLowerCase().indexOf(must) === -1) { removed.keyword++; return; }
       if (opts.unique !== false && seen[k]) { removed.duplicate++; return; }
       seen[k] = 1; out.push(name);
+      chances[name] = 1 + (opts.bonusPerTag ? Math.min(tags, Number(opts.maxBonus) || 5) : 0);
     });
-    return { entries: out, removed: removed };
+    return { entries: out, removed: removed, chances: chances };
   }
   // xmur3 string hash -> seeds, sfc32 generator (public-domain algorithms)
   function xmur3(str) {
@@ -49,5 +53,27 @@
     var a = new Uint32Array(2); (cryptoObj || (typeof crypto !== 'undefined' ? crypto : null)).getRandomValues(a);
     return a[0].toString(36) + a[1].toString(36);
   }
-  return { parseEntries: parseEntries, clean: clean, draw: draw, rng: rng, below: below, newSeed: newSeed };
+
+  /** Short fingerprint of a cleaned list, so people can check they have the same list. */
+  function fingerprint(entries) {
+    var h = xmur3(entries.join('\n')), a = h(), b = h();
+    return ('00000000' + a.toString(16)).slice(-8) + ('00000000' + b.toString(16)).slice(-8);
+  }
+  /**
+   * Draw where some entries have more chances (for example one extra chance per tagged friend).
+   * chances: { name: count }. Winners are always different people.
+   */
+  function drawWeighted(entries, chances, winners, alternates, seed) {
+    var pool = [];
+    entries.forEach(function (e) { var n = Math.max(1, Math.floor((chances && chances[e]) || 1)); for (var i = 0; i < n; i++) pool.push(e); });
+    var r = rng(seed + '|w|' + entries.join('\n')), picked = [], seen = {}, need = Math.min(entries.length, winners + (alternates || 0));
+    while (picked.length < need && pool.length) {
+      var j = below(r, pool.length), name = pool[j];
+      if (!seen[name]) { seen[name] = 1; picked.push(name); }
+      pool = pool.filter(function (x) { return x !== name; });
+    }
+    return { winners: picked.slice(0, Math.min(winners, need)), alternates: picked.slice(Math.min(winners, need)) };
+  }
+
+  return { parseEntries: parseEntries, clean: clean, draw: draw, drawWeighted: drawWeighted, fingerprint: fingerprint, rng: rng, below: below, newSeed: newSeed };
 });
