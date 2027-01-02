@@ -37,4 +37,4 @@ Follow each platform's promotion rules and your local laws on giveaways.
 
 ## License
 
-MIT © Faijas Thacharakkal
+MIT © Faijas · AutoTechServe
